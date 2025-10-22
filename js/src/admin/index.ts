@@ -1,6 +1,6 @@
 import app from 'flarum/admin/app';
-import MagicReadPage from './components/MagicReadPage';
+export { default as extend } from './extend';
 
 app.initializers.add('capybash-magicread', () => {
-  app.extensionData.for('capybash-magicread').registerPage(MagicReadPage);
+  console.log('[MagicRead] Admin initialized');
 });

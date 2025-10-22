@@ -16,10 +16,10 @@ return [
         ->js(__DIR__ . '/js/dist/admin.js'),
 
     (new Extend\Settings())
-        ->default('capybash-magicread.enable_counter', '1')
-        ->default('capybash-magicread.enable_pagination', '1')
-        ->default('capybash-magicread.per_page', '20')
-        ->serializeToForum('magicread_enable_counter', 'capybash-magicread.enable_counter', 'boolval')
-        ->serializeToForum('magicread_enable_pagination', 'capybash-magicread.enable_pagination', 'boolval')
-        ->serializeToForum('magicread_per_page', 'capybash-magicread.per_page', 'intval'),
+        ->default('capybash-magicread.enable_counter', true)
+        ->default('capybash-magicread.enable_pagination', true)
+        ->default('capybash-magicread.per_page', 20)
+        ->serializeToForum('magicread_enable_counter', 'capybash-magicread.enable_counter', fn($v) => (bool) $v)
+        ->serializeToForum('magicread_enable_pagination', 'capybash-magicread.enable_pagination', fn($v) => (bool) $v)
+        ->serializeToForum('magicread_per_page', 'capybash-magicread.per_page', fn($v) => (int) $v),
 ];

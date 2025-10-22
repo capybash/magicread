@@ -1,7 +1,8 @@
 import app from 'flarum/admin/app';
 import ExtensionPage from 'flarum/admin/components/ExtensionPage';
+import m from 'mithril';
 
-function Section(iconClass, titleKey, ...children) {
+function Section(iconClass: string, titleKey: string, ...children: any[]) {
   return m(
     'section.MagicRead-SettingsSection',
     m('h3', [
@@ -40,7 +41,7 @@ export default class MagicReadPage extends ExtensionPage {
               setting: 'capybash-magicread.enable_counter',
               label: app.translator.trans('capybash-magicread.admin.settings.enable_counter'),
             })
-          ),
+          )
         ),
         m('div.Form-group', this.submitButton())
       )

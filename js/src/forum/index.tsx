@@ -6,6 +6,7 @@ import { extend } from 'flarum/common/extend';
 interface MagicReadEditor extends TextEditor {
   magicReadCounterEl?: HTMLElement | null;
   magicReadUpdate?: () => void;
+  magicReadTa?: HTMLTextAreaElement | null;
   attrs: {
     composer?: {
       editor?: {
@@ -16,7 +17,11 @@ interface MagicReadEditor extends TextEditor {
 }
 
 function getTextarea(ctx: MagicReadEditor): HTMLTextAreaElement | null {
-  return ctx?.attrs?.composer?.editor?.el || null;
+  const legacy = (ctx as any)?.attrs?.composer?.editor?.el as HTMLTextAreaElement | undefined;
+  if (legacy && document.body.contains(legacy)) return legacy;
+
+  const composer = document.querySelector('.Composer:not(.minimized)') as HTMLElement | null;
+  return (composer?.querySelector('.TextEditor textarea') as HTMLTextAreaElement) || null;
 }
 
 function createCounterLi(): { li: HTMLLIElement; span: HTMLSpanElement } {
@@ -257,7 +262,6 @@ function handleResize(): void {
 }
 
 app.initializers.add('capybash-magicread', () => {
-  // === COUNTER ===
   function counterEnabled(): boolean {
     const v = app.forum.attribute('magicread_enable_counter');
     return v !== false;
@@ -278,7 +282,8 @@ app.initializers.add('capybash-magicread', () => {
 
     const ta = getTextarea(this);
     if (ta) {
-      ta.addEventListener('input', this.magicReadUpdate);
+      ta.addEventListener('input', this.magicReadUpdate!);
+      this.magicReadTa = ta;
       this.magicReadUpdate();
     }
   };
@@ -292,13 +297,24 @@ app.initializers.add('capybash-magicread', () => {
       this.magicReadCounterEl = mountCounterLeft(this);
       this.magicReadUpdate?.();
     }
+
+    const ta = getTextarea(this);
+    if (ta && this.magicReadUpdate && this.magicReadTa !== ta) {
+      if (this.magicReadTa) this.magicReadTa.removeEventListener('input', this.magicReadUpdate);
+      ta.addEventListener('input', this.magicReadUpdate);
+      this.magicReadTa = ta;
+      this.magicReadUpdate();
+    }
   };
 
   const oldRemove = TextEditor.prototype.onremove;
   TextEditor.prototype.onremove = function (this: MagicReadEditor, vnode: any) {
     try {
-      const ta = getTextarea(this);
-      if (ta && this.magicReadUpdate) ta.removeEventListener('input', this.magicReadUpdate);
+      if (this.magicReadTa && this.magicReadUpdate) {
+        this.magicReadTa.removeEventListener('input', this.magicReadUpdate);
+      }
+      this.magicReadTa = null;
+
       const li = this.magicReadCounterEl?.closest('.item-magicread-counter');
       if (li?.parentNode) li.parentNode.removeChild(li);
     } catch {}
