@@ -2,7 +2,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
   min-width: 36px;
   padding: 0 10px;
   margin: 0 4px 0 2px;
@@ -14,17 +13,15 @@
   color: var(--text-color);
   transition: background .2s ease, color .2s ease;
 }
-.dark .MagicRead-CharCounter {
-  background: var(--control-bg);
-  color: var(--text-color);
-}
 
 .Composer-controls > li.item-magicread-counter {
   display: inline-flex;
   align-items: center;
 }
 
-.MagicRead-TimelinePagerHost { margin: 10px 0 8px 2px; }
+.MagicRead-TimelinePagerHost {
+  margin: 8px 0 6px;
+}
 
 .MagicRead-TimelinePager {
   display: inline-flex;
@@ -38,8 +35,7 @@
   font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  -webkit-font-feature-settings: "tnum";
-          font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
 }
 
 .MagicRead-TimelinePager input {
@@ -56,6 +52,13 @@
   letter-spacing: .02em;
 }
 
-.MagicRead-Sep { opacity: .85; padding: 0 2px; user-select: none; }
+.MagicRead-Sep {
+  opacity: .85;
+  padding: 0 2px;
+  user-select: none;
+}
 
-.MagicRead-Total { text-align: left; width: auto; letter-spacing: .02em; }
+.MagicRead-Total {
+  text-align: left;
+  letter-spacing: .02em;
+}
